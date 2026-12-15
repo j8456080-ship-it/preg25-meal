@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>孕25周 · 每日选菜（江南/北方家常）</title>
+  <meta name="description" content="适合中国大陆孕25周孕妇的每周每日选菜手机网页版，涵盖江南清鲜与北方家常菜谱、糖耐期控糖筛选、5餐规划与微信买菜清单。" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="孕25周选菜" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C85A32'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%A5%A3%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F5EFE7;
+      --border: #E8DFD3;
+      --border-soft: #F0E8DE;
+      --text: #2C241E;
+      --text-muted: #76695E;
+      --primary: #C85A32;
+      --primary-hover: #B24B26;
+      --primary-text: #FFFFFF;
+      --secondary-bg: #F6EAE3;
+      --secondary-text: #9C4221;
+      --success: #2A7B56;
+      --success-bg: #EBF7F1;
+      --warning: #B5690A;
+      --warning-bg: #FDF4E6;
+      --danger: #C0392B;
+      --danger-bg: #FDECEB;
+      --shadow: 0 2px 10px rgba(60, 40, 20, 0.05);
+      --shell-shadow: 0 0 40px rgba(60, 40, 20, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181512;
+        --surface: #231E1A;
+        --surface-soft: #2D2621;
+        --border: #3B322B;
+        --border-soft: #312923;
+        --text: #F4EDE6;
+        --text-muted: #ADA094;
+        --primary: #DE6F45;
+        --primary-hover: #C85A32;
+        --primary-text: #FFFFFF;
+        --secondary-bg: #3A271F;
+        --secondary-text: #F4A688;
+        --success: #52B788;
+        --success-bg: #1A2F24;
+        --warning: #E09F3E;
+        --warning-bg: #332818;
+        --danger: #E06C61;
+        --danger-bg: #361E1C;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        --shell-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 560px) {
+      body {
+        background-color: var(--surface-soft);
+      }
+      .app-shell {
+        box-shadow: var(--shell-shadow);
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .app-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: var(--surface);
+    }
+
+    .btn-active-success {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .btn-active-primary {
+      border-color: var(--primary);
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      font-weight: 600;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    /* Main Content */
+    .main-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .muted {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 54px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .day-pill .d-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .day-pill .d-cnt {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      font-weight: 600;
+    }
+
+    /* Nutrition Tags */
+    .nutri-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .tag-nutri {
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      border-color: transparent;
+    }
+
+    .tag-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .tag-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .tag-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Meal Slot & Dish Rows */
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .dish-info {
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .dish-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dish-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .empty-slot {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .overview-item {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+
+    .overview-item.active {
+      border-color: var(--primary);
+    }
+
+    .truncate-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Search & Inputs */
+    .input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    /* Library Cards */
+    .lib-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lib-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .lib-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .lib-card-foot {
+      padding-top: 7px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .link-text {
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Grocery Items */
+    .grocery-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+
+    .grocery-row.checked {
+      opacity: 0.52;
+    }
+
+    .grocery-row.checked .g-name {
+      text-decoration: line-through;
+    }
+
+    .grocery-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .grocery-left input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Tab Bar (Mini-Program Style) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 560px) {
+      .modal-mask {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 560px) {
+      .modal-sheet {
+        border-radius: 20px;
+      }
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(36, 28, 22, 0.92);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .guide-box {
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .guide-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .guide-list li {
+      margin-bottom: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <h1 class="app-title">孕25周 · 每日选菜</h1>
+          <p class="app-subtitle">江南清鲜 · 北方家常 · 24–28周糖耐期</p>
+        </div>
+        <span class="badge-pill">67道安全菜</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-flavor-mode" class="btn" onclick="cycleFlavorMode()">🥢 南北混合</button>
+        <button id="btn-sugar-mode" class="btn" onclick="toggleSugarMode()">🩸 控糖：关</button>
+        <button class="btn btn-primary" onclick="autoPlanWeek()">✨ 智能排本周</button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-body">
+      <!-- TAB 1: PLANNER -->
+      <section id="tab-planner" class="space-block" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <span class="muted" style="font-weight:600;">切换星期（左右滑动）</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn btn-soft" onclick="copyDayMenuToClipboard()">📤 发微信</button>
+              <button class="btn btn-soft" onclick="toggleWeekOverview()">📋 总览</button>
+              <button class="btn btn-soft" onclick="openCopyDayModal()">📄 复制</button>
+              <button class="btn btn-danger" onclick="clearCurrentDay()">清空</button>
+            </div>
+          </div>
+
+          <div id="day-strip" class="h-scroll"></div>
+          <div id="daily-nutrition-bar" class="nutri-bar"></div>
+        </div>
+
+        <!-- 7-Day Overview Drawer -->
+        <div id="week-overview-panel" class="card hidden">
+          <div class="card-header">
+            <h2 class="card-title">周一至周日菜单总览</h2>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-danger" onclick="clearAllWeek()">清空整周</button>
+              <button class="btn btn-soft" onclick="toggleWeekOverview()">收起</button>
+            </div>
+          </div>
+          <div id="week-overview-grid" class="overview-grid"></div>
+        </div>
+
+        <!-- 5 Meal Slots -->
+        <div id="meal-slots-container" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- TAB 2: LIBRARY -->
+      <section id="tab-library" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h2 class="card-title">江南 &amp; 北方孕25周菜谱库</h2>
+              <p class="muted" style="margin:2px 0 0;">点击菜品可查看做法要点与食材</p>
+            </div>
+            <button class="btn btn-primary" onclick="openCustomDishModal()">+ 自家菜品</button>
+          </div>
+          <input id="lib-search" class="input" type="text" oninput="renderLibrary()" placeholder="搜菜名或食材：河虾仁、荠菜、京酱肉丝、疙瘩汤..." />
+          <div id="lib-style-filters" class="h-scroll"></div>
+          <div id="lib-cat-filters" class="h-scroll"></div>
+          <div id="lib-tag-filters" class="h-scroll"></div>
+        </div>
+
+        <div id="lib-count-bar" class="muted" style="padding:0 4px;"></div>
+        <div id="lib-grid" class="lib-grid"></div>
+      </section>
+
+      <!-- TAB 3: GROCERY -->
+      <section id="tab-grocery" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h2 class="card-title">智能买菜清单</h2>
+              <p class="muted" style="margin:2px 0 0;">自动汇总食材，适配盒马/叮咚/菜市场</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-primary" onclick="copyGroceryText()">📋 复制发微信</button>
+              <button class="btn btn-soft" onclick="clearCheckedGrocery()">重置</button>
+            </div>
+          </div>
+
+          <div style="padding-top:8px;border-top:1px solid var(--border-soft);display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="muted">采购天数范围：</span>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-soft" onclick="selectGroceryDays('all')">全周7天</button>
+                <button class="btn btn-soft" onclick="selectGroceryDays('2days')">今日+明日</button>
+              </div>
+            </div>
+            <div id="grocery-day-pills" class="h-scroll"></div>
+          </div>
+        </div>
+
+        <div id="grocery-content" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </section>
+
+      <!-- TAB 4: GUIDE -->
+      <section id="tab-guide" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <h2 class="card-title">孕25周（约6个半月）饮食重点</h2>
+          <p class="muted" style="margin:0;">
+            当前正值 <strong>24–28周妊娠期糖尿病筛查（OGTT喝糖水）</strong> 窗口期，建议“主食粗细搭配、荤素均衡、少食多餐、清淡少盐”。
+          </p>
+          <div class="guide-box">
+            <strong style="font-size:13px;">🩸 补铁防贫血</strong>
+            <p class="muted" style="margin:4px 0 0;">每周吃2–3次瘦红肉（牛肉、猪里脊）、1–2次鸭血豆腐，每1–2周适量吃1次猪肝（≤50g），搭配番茄/青椒等维C蔬菜。</p>
+          </div>
+          <div class="guide-box">
+            <strong style="font-size:13px;">🦴 高钙防夜间腿抽筋</strong>
+            <p class="muted" style="margin:4px 0 0;">每日保证300–500ml纯牛奶或无糖酸奶，搭配北豆腐、百叶结、香干、淡干虾皮、麻酱；菠菜/荠菜等先焯水去草酸。</p>
+          </div>
+          <div class="guide-box">
+            <strong style="font-size:13px;">🧠 DHA 与低GI控糖</strong>
+            <p class="muted" style="margin:4px 0 0;">每周2–3次低汞鱼虾（鲈鱼、鲫鱼、小黄鱼、鳕鱼、河虾）；主食尽量掺入糙米/小米/玉米/山药/全麦，水果放两餐间吃。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="color:var(--success);">🟢 放心推荐（日常常吃）</h3>
+          <ul class="guide-list">
+            <li><strong>鱼虾：</strong>鲈鱼、鲫鱼、小黄鱼、鳕鱼、三文鱼、河虾/基围虾（全熟）</li>
+            <li><strong>肉蛋奶：</strong>瘦牛肉、猪里脊、去皮鸡鸭肉、安全鸭血、全熟鸡蛋、纯奶/无糖酸奶</li>
+            <li><strong>豆与菜：</strong>北豆腐、百叶结、香干、鸡毛菜、菜心、西兰花、山药、木耳、丝瓜、冬瓜</li>
+            <li><strong>低GI主食：</strong>三色糙米饭、黄金二米饭、荞麦面、全麦饺子/馒头、玉米窝头</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="color:var(--warning);">🟡 适量控制（注意频次与做法）</h3>
+          <ul class="guide-list">
+            <li><strong>猪肝：</strong>每周最多1次、每次约50g</li>
+            <li><strong>高糖水果/粥：</strong>荔枝、龙眼、榴莲、白米稀饭易升糖，糖耐期减量</li>
+            <li><strong>炖汤：</strong>撇掉浮油，连汤带肉/豆腐一起吃</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="color:var(--danger);">🔴 孕25周严格避坑</h3>
+          <ul class="guide-list">
+            <li><strong>生冷未熟：</strong>醉蟹、生腌海鲜、刺身、溏心蛋、半熟牛排、未熟四季豆/油豆角</li>
+            <li><strong>含酒精食物：</strong>酒酿圆子（建议换银耳雪梨羹）、啤酒鸭、各类酒饮</li>
+            <li><strong>高盐与高汞：</strong>传统腌笃鲜中的咸肉腊肉（改用鲜排骨）、金枪鱼/旗鱼、咸菜火腿、奶茶甜品</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📱 如何保存为手机桌面图标？</h3>
+          <ul class="guide-list">
+            <li><strong>苹果 iPhone（Safari打开）：</strong>点击底部「分享」图标 → 选择「添加到主屏幕」，即可像小程序一样桌面打开。</li>
+            <li><strong>安卓手机（Chrome / 自带浏览器）：</strong>点击右上角菜单「⋮」→ 选择「添加到主屏幕 / 安装应用」。</li>
+            <li><strong>微信内使用：</strong>发给自己或家人后，点右上角「···」→「收藏」或「浮窗」，随时调出选菜。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Fixed Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="planner" onclick="switchTab('planner')">
+        <span class="nav-icon">📅</span>
+        <span>本周选菜</span>
+      </button>
+      <button class="nav-item" data-tab="library" onclick="switchTab('library')">
+        <span class="nav-icon">🍲</span>
+        <span>菜谱库</span>
+      </button>
+      <button class="nav-item" data-tab="grocery" onclick="switchTab('grocery')">
+        <span class="nav-icon">🛒</span>
+        <span>买菜清单</span>
+      </button>
+      <button class="nav-item" data-tab="guide" onclick="switchTab('guide')">
+        <span class="nav-icon">🩺</span>
+        <span>孕25周</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- MODAL 1: DISH PICKER -->
+  <div id="picker-modal" class="modal-mask hidden" onclick="if(event.target===this) closePickerModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <h3 id="picker-title" class="card-title">选菜</h3>
+          <p id="picker-subtitle" class="muted" style="margin:2px 0 0;"></p>
+        </div>
+        <button class="btn btn-primary" onclick="closePickerModal()">完成</button>
+      </div>
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border-soft);display:flex;flex-direction:column;gap:8px;">
+        <input id="picker-search" class="input" type="text" oninput="renderPickerList()" placeholder="搜索菜名、食材（如：鱼、虾、牛肉、豆腐）..." />
+        <div id="picker-filters" class="h-scroll"></div>
+      </div>
+      <div id="picker-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DISH DETAIL -->
+  <div id="detail-modal" class="modal-mask hidden" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="detail-name" class="card-title" style="font-size:16px;"></h3>
+          <div id="detail-badges" class="tag-row" style="margin-top:6px;"></div>
+        </div>
+        <button class="btn btn-soft" onclick="closeDetailModal()">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-box">
+          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">🤰 孕25周营养与烹饪提醒</div>
+          <p id="detail-tip" class="muted" style="margin:0;"></p>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">🧺 所需食材（约1–2人份）</div>
+          <div id="detail-ingredients" class="tag-row"></div>
+        </div>
+        <div style="padding-top:10px;border-top:1px solid var(--border-soft);display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:700;">➕ 加入我的周食谱</div>
+          <div class="grid-2">
+            <select id="detail-add-day" class="select"></select>
+            <select id="detail-add-meal" class="select"></select>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="addDetailDishToPlan()">确认加入食谱</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: COPY DAY -->
+  <div id="copy-modal" class="modal-mask hidden" onclick="if(event.target===this) closeCopyDayModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="card-title">复制本日菜单到其他天</h3>
+        <button class="btn btn-soft" onclick="closeCopyDayModal()">取消</button>
+      </div>
+      <div class="modal-body">
+        <p id="copy-desc" class="muted" style="margin:0;"></p>
+        <div id="copy-targets" class="grid-2"></div>
+        <button class="btn btn-primary btn-full" onclick="executeCopyDay()">确认复制（覆盖目标日）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CUSTOM DISH -->
+  <div id="custom-modal" class="modal-mask hidden" onclick="if(event.target===this) closeCustomDishModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="card-title">添加自家常吃菜品</h3>
+        <button class="btn btn-soft" onclick="closeCustomDishModal()">取消</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="muted" style="display:block;margin-bottom:4px;">菜品名称 *</label>
+          <input id="custom-name" class="input" type="text" placeholder="例如：冬瓜排骨汤 / 婆婆秘制蒸蛋" />
+        </div>
+        <div class="grid-3">
+          <div>
+            <label class="muted" style="display:block;margin-bottom:4px;">分类</label>
+            <select id="custom-cat" class="select">
+              <option value="荤菜鱼虾">荤菜鱼虾</option>
+              <option value="素菜豆类">素菜豆类</option>
+              <option value="营养汤羹">营养汤羹</option>
+              <option value="主食杂粮">主食杂粮</option>
+              <option value="早餐">早餐</option>
+              <option value="加餐水果">加餐水果</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" style="display:block;margin-bottom:4px;">口味</label>
+            <select id="custom-style" class="select">
+              <option value="江南">江南清鲜</option>
+              <option value="北方">北方家常</option>
+              <option value="通用">南北通用</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" style="display:block;margin-bottom:4px;">血糖友好</label>
+            <select id="custom-gi" class="select">
+              <option value="low">低GI控糖</option>
+              <option value="mid">中GI适量</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="muted" style="display:block;margin-bottom:4px;">主要食材（逗号或空格分隔）*</label>
+          <input id="custom-ings" class="input" type="text" placeholder="例如：排骨 300g, 冬瓜 250g, 姜片" />
+        </div>
+        <div>
+          <label class="muted" style="display:block;margin-bottom:4px;">营养标签</label>
+          <div class="tag-row">
+            <label class="tag" style="cursor:pointer;"><input type="checkbox" value="优质蛋白" class="custom-tag-cb" style="margin-right:4px;">优质蛋白</label>
+            <label class="tag" style="cursor:pointer;"><input type="checkbox" value="补铁" class="custom-tag-cb" style="margin-right:4px;">补铁</label>
+            <label class="tag" style="cursor:pointer;"><input type="checkbox" value="高钙" class="custom-tag-cb" style="margin-right:4px;">高钙</label>
+            <label class="tag" style="cursor:pointer;"><input type="checkbox" value="DHA" class="custom-tag-cb" style="margin-right:4px;">DHA</label>
+            <label class="tag" style="cursor:pointer;"><input type="checkbox" value="膳食纤维" class="custom-tag-cb" style="margin-right:4px;">膳食纤维</label>
+          </div>
+        </div>
+        <div>
+          <label class="muted" style="display:block;margin-bottom:4px;">做法备注</label>
+          <input id="custom-tip" class="input" type="text" placeholder="例如：少放盐，撇去浮油，彻底煮熟" />
+        </div>
+        <button class="btn btn-primary btn-full" onclick="saveCustomDish()">保存到菜谱库</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = [
+      { id: 'mon', label: '周一' },
+      { id: 'tue', label: '周二' },
+      { id: 'wed', label: '周三' },
+      { id: 'thu', label: '周四' },
+      { id: 'fri', label: '周五' },
+      { id: 'sat', label: '周六' },
+      { id: 'sun', label: '周日' }
+    ];
+
+    const MEAL_SLOTS = [
+      { id: 'breakfast', label: '早餐', icon: '🌅', hint: '杂粮/全麦主食 + 蛋奶豆浆 + 少量果蔬', defaultCats: ['早餐', '主食杂粮'] },
+      { id: 'snack1', label: '上午加餐', icon: '🍎', hint: '低糖水果、无糖酸奶或原味坚果', defaultCats: ['加餐水果'] },
+      { id: 'lunch', label: '午餐', icon: '☀️', hint: '1荤(鱼虾/瘦肉) + 1素 + 1汤 + 杂粮主食', defaultCats: ['荤菜鱼虾', '素菜豆类', '营养汤羹', '主食杂粮'] },
+      { id: 'snack2', label: '下午加餐', icon: '🥛', hint: '补钙饮品、坚果糊或低GI小点', defaultCats: ['加餐水果', '早餐'] },
+      { id: 'dinner', label: '晚餐', icon: '🌙', hint: '清淡少油易消化，七分饱利睡眠', defaultCats: ['荤菜鱼虾', '素菜豆类', '营养汤羹', '主食杂粮'] }
+    ];
+
+    const CATEGORIES = ['全部', '早餐', '荤菜鱼虾', '素菜豆类', '营养汤羹', '主食杂粮', '加餐水果'];
+    const NUTRITION_TAGS = ['全部', '补铁', '高钙', 'DHA', '优质蛋白', '膳食纤维', '低GI'];
+    const FLAVOR_STYLES = ['全部口味', '江南', '北方', '通用'];
+
+    const BUILTIN_DISHES = [
+      // === 早餐 ===
+      { id: 'b1', name: '水煮蛋+无糖热豆浆+全麦馒头', cat: '早餐', style: '北方', meals: ['breakfast'], tags: ['优质蛋白', '高钙', '膳食纤维', '低GI'], gi: 'low', tip: '经典北方控糖早餐！鸡蛋全熟，豆浆彻底煮沸，全麦馒头升糖慢且饱腹感强。', ingredients: [{ name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '黄豆/无糖纯豆浆', qty: '250ml', group: '豆制品干货' }, { name: '全麦馒头', qty: '1个(约75g)', group: '粮油主食' }] },
+      { id: 'b2', name: '荠菜鲜肉小馄饨(江南清汤版)', cat: '早餐', style: '江南', meals: ['breakfast', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维'], gi: 'mid', tip: '江南最受欢迎的孕期早餐！荠菜富含叶酸与钙，瘦肉自己剁，加蛋皮丝、紫菜和几滴麻油提鲜。', ingredients: [{ name: '小馄饨皮', qty: '10张', group: '粮油主食' }, { name: '猪瘦肉末', qty: '60g', group: '肉蛋奶' }, { name: '新鲜/速冻荠菜', qty: '80g', group: '蔬菜菌菇' }, { name: '鸡蛋(蛋皮丝)', qty: '1个', group: '肉蛋奶' }] },
+      { id: 'b3', name: '牛奶燕麦粥+煎蛋+圣女果', cat: '早餐', style: '通用', meals: ['breakfast'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '选用无添加纯燕麦片煮浓稠后拌入纯牛奶，搭配全熟煎蛋与10颗圣女果，控糖又补钙。', ingredients: [{ name: '纯牛奶', qty: '250ml', group: '肉蛋奶' }, { name: '原味燕麦片', qty: '40g', group: '粮油主食' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '圣女果', qty: '10颗', group: '水果坚果' }] },
+      { id: 'b4', name: '番茄鸡蛋龙须面(加青菜)', cat: '早餐', style: '北方', meals: ['breakfast', 'lunch', 'dinner'], tags: ['优质蛋白', '膳食纤维'], gi: 'mid', tip: '北方暖胃家常面；若在糖耐控糖期，建议把普通白挂面换成荞麦面或全麦面，多加青菜。', ingredients: [{ name: '荞麦面/细挂面', qty: '60g', group: '粮油主食' }, { name: '番茄', qty: '1个', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '油菜/生菜', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 'b5', name: '全麦猪肉芹菜水饺+煮饺子原汤', cat: '早餐', style: '北方', meals: ['breakfast', 'lunch', 'dinner'], tags: ['优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '北方准妈妈最爱！用全麦面皮包猪瘦肉芹菜馅（8–10个），少油少盐，营养均衡升糖平缓。', ingredients: [{ name: '全麦饺子皮', qty: '10张', group: '粮油主食' }, { name: '猪瘦肉馅', qty: '70g', group: '肉蛋奶' }, { name: '西芹/香芹', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 'b6', name: '杂粮煎饼卷蛋菜(无薄脆少酱版)', cat: '早餐', style: '北方', meals: ['breakfast'], tags: ['优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '绿豆面/全麦面摊饼打1个全熟鸡蛋、卷生菜和黄瓜条，省去油炸薄脆，少抹甜面酱控盐控糖。', ingredients: [{ name: '杂粮煎饼粉/绿豆面', qty: '45g', group: '粮油主食' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '生菜', qty: '50g', group: '蔬菜菌菇' }, { name: '黄瓜', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'b7', name: '青菜肉丝阳春面(全麦细面)', cat: '早餐', style: '江南', meals: ['breakfast', 'lunch'], tags: ['优质蛋白', '膳食纤维'], gi: 'mid', tip: '江南经典清汤面，高汤少油少盐，配瘦肉丝与焯水青菜，清爽不顶胃。', ingredients: [{ name: '全麦细面', qty: '60g', group: '粮油主食' }, { name: '猪里脊丝', qty: '60g', group: '肉蛋奶' }, { name: '鸡毛菜/小青菜', qty: '100g', group: '蔬菜菌菇' }] },
+      { id: 'b8', name: '小米红枣粥(少米)+白煮蛋+香干拌芹菜', cat: '早餐', style: '北方', meals: ['breakfast'], tags: ['高钙', '优质蛋白', '膳食纤维'], gi: 'mid', tip: '注意喝粥容易升糖，糖耐期建议先吃鸡蛋和香干芹菜，最后喝半碗微稠小米粥。', ingredients: [{ name: '黄小米', qty: '25g', group: '粮油主食' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '香干', qty: '60g', group: '豆制品干货' }, { name: '芹菜', qty: '60g', group: '蔬菜菌菇' }] },
+
+      // === 荤菜鱼虾 ===
+      { id: 'm1', name: '清蒸鲈鱼', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['DHA', '优质蛋白', '低GI'], gi: 'low', tip: '江南与全国孕妈首选补脑鱼！肉质细嫩刺少，富含DHA，蒸10分钟确保鱼骨处完全熟透。', ingredients: [{ name: '鲜活鲈鱼', qty: '1条(约500g)', group: '肉蛋奶' }, { name: '大葱/香葱', qty: '1根', group: '蔬菜菌菇' }, { name: '生姜', qty: '1块', group: '蔬菜菌菇' }, { name: '蒸鱼豉油', qty: '1勺', group: '粮油主食' }] },
+      { id: 'm2', name: '清炒河虾仁(江南本帮清淡版)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', 'DHA', '低GI'], gi: 'low', tip: '苏杭经典名菜！鲜河虾仁或青虾仁滑炒至全熟，配青豆或甜豆，鲜甜弹牙、零负担高蛋白。', ingredients: [{ name: '鲜河虾仁/青虾仁', qty: '200g', group: '肉蛋奶' }, { name: '嫩青豆/甜豆', qty: '50g', group: '蔬菜菌菇' }, { name: '蛋清(上浆)', qty: '半个', group: '肉蛋奶' }] },
+      { id: 'm3', name: '番茄炖牛腩', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['补铁', '优质蛋白', '低GI'], gi: 'low', tip: '孕25周补铁王牌菜！牛肉富含血红素铁，番茄维C大幅提高铁吸收率，汤汁拌杂粮饭超香。', ingredients: [{ name: '牛腩', qty: '300g', group: '肉蛋奶' }, { name: '番茄', qty: '2个', group: '蔬菜菌菇' }, { name: '洋葱', qty: '半个', group: '蔬菜菌菇' }, { name: '生姜', qty: '3片', group: '蔬菜菌菇' }] },
+      { id: 'm4', name: '鸭血豆腐煲(不辣清鲜版)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['补铁', '高钙', '优质蛋白', '低GI'], gi: 'low', tip: '金陵与江南常见的补铁好菜！用蒜末青菜炖清汤，鸭血补铁、豆腐补钙，鸭血务必煮透。', ingredients: [{ name: '盒装安全鸭血', qty: '200g', group: '肉蛋奶' }, { name: '嫩豆腐', qty: '150g', group: '豆制品干货' }, { name: '小白菜/蒜苗', qty: '100g', group: '蔬菜菌菇' }, { name: '大蒜', qty: '3瓣', group: '蔬菜菌菇' }] },
+      { id: 'm5', name: '京酱肉丝(配干豆腐皮+黄瓜葱丝)', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '补铁', '优质蛋白', '低GI'], gi: 'low', tip: '经典北方家常菜改良！干豆腐皮(千张)含钙超高，甜面酱减半不加白糖，猪里脊炒熟卷菜吃。', ingredients: [{ name: '猪里脊肉', qty: '150g', group: '肉蛋奶' }, { name: '干豆腐皮/千张', qty: '120g', group: '豆制品干货' }, { name: '黄瓜', qty: '1根', group: '蔬菜菌菇' }, { name: '大葱(葱白丝)', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'm6', name: '清炖马蹄瘦肉狮子头(免油炸版)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['补铁', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '淮扬名菜孕期健康版！用8分瘦2分肥猪肉加马蹄碎手工摔打，直接清汤小火炖熟配青菜心，鲜嫩不油腻。', ingredients: [{ name: '猪前腿瘦肉', qty: '200g', group: '肉蛋奶' }, { name: '鲜马蹄(荸荠)', qty: '4颗', group: '蔬菜菌菇' }, { name: '小青菜/娃娃菜', qty: '150g', group: '蔬菜菌菇' }] },
+      { id: 'm7', name: '葱烧嫩豆腐虾仁', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '低GI'], gi: 'low', tip: '鲁菜北方味！大葱爆香配老豆腐和鲜虾仁焖入味，少油少盐，高钙高蛋白极下饭。', ingredients: [{ name: '北豆腐', qty: '200g', group: '豆制品干货' }, { name: '鲜虾仁', qty: '120g', group: '肉蛋奶' }, { name: '大葱', qty: '1根', group: '蔬菜菌菇' }] },
+      { id: 'm8', name: '家烧小黄鱼(少油红烧)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['DHA', '优质蛋白', '低GI'], gi: 'low', tip: '江浙沿海家常风味！小黄鱼蒜瓣肉无小刺、低汞高DHA，少放糖改用葱姜雪菜提鲜。', ingredients: [{ name: '小黄鱼', qty: '350g', group: '肉蛋奶' }, { name: '生姜/香葱', qty: '适量', group: '蔬菜菌菇' }, { name: '嫩豆腐(可选同烧)', qty: '100g', group: '豆制品干货' }] },
+      { id: 'm9', name: '白菜豆腐炖瘦肉丸子', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '秋冬季北方最舒服的一锅炖！大白菜软烂好消化，配自制瘦肉丸子和北豆腐，清淡暖身。', ingredients: [{ name: '大白菜', qty: '250g', group: '蔬菜菌菇' }, { name: '北豆腐', qty: '150g', group: '豆制品干货' }, { name: '猪瘦肉馅', qty: '150g', group: '肉蛋奶' }] },
+      { id: 'm10', name: '百叶结烧瘦肉(少糖少油本帮版)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch'], tags: ['高钙', '补铁', '优质蛋白', '低GI'], gi: 'low', tip: '把传统五花肉换成瘦梅花肉，百叶结吸满肉香又富含钙质，不放或极少放冰糖。', ingredients: [{ name: '猪梅花瘦肉', qty: '200g', group: '肉蛋奶' }, { name: '百叶结', qty: '150g', group: '豆制品干货' }, { name: '葱姜', qty: '适量', group: '蔬菜菌菇' }] },
+      { id: 'm11', name: '黑木耳青椒炒瘦肉片', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['补铁', '膳食纤维', '优质蛋白', '低GI'], gi: 'low', tip: '黑木耳防便秘又含铁，青椒补维C，泡发木耳注意现泡现吃（勿隔夜泡发）。', ingredients: [{ name: '猪里脊肉', qty: '150g', group: '肉蛋奶' }, { name: '干黑木耳', qty: '15g', group: '豆制品干货' }, { name: '甜青椒', qty: '1个', group: '蔬菜菌菇' }, { name: '胡萝卜', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'm12', name: '白灼基围虾', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', 'DHA', '低GI'], gi: 'low', tip: '零负担高蛋白补钙！水开加姜片葱段煮3分钟至完全变红卷曲即可，蘸少许生抽米醋。', ingredients: [{ name: '鲜活基围虾', qty: '250g', group: '肉蛋奶' }, { name: '生姜', qty: '3片', group: '蔬菜菌菇' }, { name: '香葱', qty: '2根', group: '蔬菜菌菇' }] },
+      { id: 'm13', name: '白萝卜清炖牛腩', cat: '荤菜鱼虾', style: '北方', meals: ['lunch', 'dinner'], tags: ['补铁', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '北方经典清炖！白萝卜顺气解胀气，非常适合孕25周顶胃胀气的准妈妈，牛肉补铁。', ingredients: [{ name: '牛腩', qty: '300g', group: '肉蛋奶' }, { name: '白萝卜', qty: '250g', group: '蔬菜菌菇' }, { name: '大葱/姜片', qty: '适量', group: '蔬菜菌菇' }] },
+      { id: 'm14', name: '芦笋炒牛肉粒', cat: '荤菜鱼虾', style: '通用', meals: ['lunch', 'dinner'], tags: ['补铁', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '芦笋富含叶酸与膳食纤维，牛柳补铁补锌，大火快炒至牛肉全熟嫩滑。', ingredients: [{ name: '牛里脊', qty: '150g', group: '肉蛋奶' }, { name: '鲜芦笋', qty: '200g', group: '蔬菜菌菇' }, { name: '大蒜', qty: '2瓣', group: '蔬菜菌菇' }] },
+      { id: 'm15', name: '香煎银鳕鱼/三文鱼(全熟)', cat: '荤菜鱼虾', style: '通用', meals: ['lunch', 'dinner'], tags: ['DHA', '优质蛋白', '低GI'], gi: 'low', tip: '深海DHA之王，孕25周宝宝大脑视网膜发育黄金期必吃！务必两面煎透至中心全熟。', ingredients: [{ name: '真鳕鱼/三文鱼块', qty: '150g', group: '肉蛋奶' }, { name: '柠檬', qty: '2片', group: '水果坚果' }, { name: '口蘑(配菜)', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 'm16', name: '蛤蜊/肉末蒸水蛋', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', 'DHA', '低GI'], gi: 'low', tip: '江浙餐桌常客！软嫩鲜美易消化，花蛤务必提前吐沙并煮开口，蛋羹蒸至完全凝固。', ingredients: [{ name: '鸡蛋', qty: '2个', group: '肉蛋奶' }, { name: '花蛤/猪瘦肉末', qty: '100g', group: '肉蛋奶' }, { name: '香葱', qty: '1根', group: '蔬菜菌菇' }] },
+      { id: 'm17', name: '胡萝卜洋葱炒猪肝(每周限1次)', cat: '荤菜鱼虾', style: '北方', meals: ['lunch'], tags: ['补铁', '优质蛋白', '低GI'], gi: 'low', tip: '补铁效率极高，但维A含量高，建议每1–2周吃1次、每次约50–60g即可，炒前浸泡洗净并炒透。', ingredients: [{ name: '鲜猪肝', qty: '60g', group: '肉蛋奶' }, { name: '胡萝卜', qty: '半根', group: '蔬菜菌菇' }, { name: '洋葱', qty: '半个', group: '蔬菜菌菇' }] },
+      { id: 'm18', name: '豆角炖瘦排骨(去浮油)', cat: '荤菜鱼虾', style: '北方', meals: ['lunch'], tags: ['优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '东北/华北经典家常菜！⚠️重要提醒：四季豆/油豆角必须充分炖烂彻底熟透，防止皂苷中毒。', ingredients: [{ name: '猪瘦排骨', qty: '250g', group: '肉蛋奶' }, { name: '油豆角/四季豆', qty: '200g', group: '蔬菜菌菇' }, { name: '葱姜蒜', qty: '适量', group: '蔬菜菌菇' }] },
+      { id: 'm19', name: '香菇滑鸡(去皮鸡腿肉)', cat: '荤菜鱼虾', style: '江南', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '低GI'], gi: 'low', tip: '鸡腿肉去皮大幅减少油脂，配鲜香菇焖蒸，鲜香不腻。', ingredients: [{ name: '琵琶鸡腿(去皮)', qty: '2个', group: '肉蛋奶' }, { name: '鲜香菇', qty: '6朵', group: '蔬菜菌菇' }, { name: '生姜', qty: '4片', group: '蔬菜菌菇' }] },
+
+      // === 素菜豆类 ===
+      { id: 'v1', name: '清炒鸡毛菜/上海青', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '江南餐桌灵魂青菜！绿叶菜含钙量高且富含叶酸，少油快炒保留翠绿脆嫩。', ingredients: [{ name: '鸡毛菜/上海青', qty: '300g', group: '蔬菜菌菇' }, { name: '大蒜', qty: '2瓣', group: '蔬菜菌菇' }] },
+      { id: 'v2', name: '丝瓜毛豆仁(江南清鲜版)', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '江南夏秋最经典的清爽搭配！毛豆仁富含植物蛋白、叶酸和钙，丝瓜清甜润燥。', ingredients: [{ name: '鲜丝瓜', qty: '1根(约250g)', group: '蔬菜菌菇' }, { name: '剥壳毛豆仁', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 'v3', name: '醋溜大白菜炒黑木耳', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '补铁', '低GI'], gi: 'low', tip: '经典北方开胃素菜！少许米醋提味解孕期油腻感，搭配黑木耳顺肠防便秘。', ingredients: [{ name: '大白菜帮', qty: '250g', group: '蔬菜菌菇' }, { name: '干黑木耳', qty: '10g', group: '豆制品干货' }, { name: '米醋', qty: '1勺', group: '粮油主食' }] },
+      { id: 'v4', name: '麻酱拌油麦菜/菠菜(焯水)', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '老北京/北方补钙神器！芝麻酱含钙量极高；若用菠菜务必沸水焯1分钟去草酸。', ingredients: [{ name: '油麦菜或菠菜', qty: '250g', group: '蔬菜菌菇' }, { name: '纯芝麻酱', qty: '15g', group: '粮油主食' }] },
+      { id: 'v5', name: '马兰头/荠菜拌香干(焯水熟拌)', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '江南风雅素菜！香干高钙，马兰头/荠菜务必沸水彻底焯熟挤干切碎，拌少许芝麻油现吃。', ingredients: [{ name: '马兰头或荠菜', qty: '200g', group: '蔬菜菌菇' }, { name: '五香豆腐干', qty: '100g', group: '豆制品干货' }] },
+      { id: 'v6', name: '肉末蒸茄子(少油非油炸)', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '茄子容易吸油，改用上锅蒸熟再淋少油蒜末瘦肉汁，解馋又不怕孕期长胖。', ingredients: [{ name: '紫长茄/圆茄', qty: '250g', group: '蔬菜菌菇' }, { name: '猪瘦肉末', qty: '40g', group: '肉蛋奶' }, { name: '大蒜', qty: '3瓣', group: '蔬菜菌菇' }] },
+      { id: 'v7', name: '蒜蓉西兰花', cat: '素菜豆类', style: '通用', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '高钙', '低GI'], gi: 'low', tip: '西兰花富含维C、叶酸和膳食纤维，能缓解孕期便秘并帮助铁吸收。', ingredients: [{ name: '西兰花', qty: '1颗(约300g)', group: '蔬菜菌菇' }, { name: '大蒜', qty: '4瓣', group: '蔬菜菌菇' }] },
+      { id: 'v8', name: '清炒山药黑木耳胡萝卜', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '补铁', '低GI'], gi: 'low', tip: '山药健脾胃，木耳润肠通便，口感清脆爽口。', ingredients: [{ name: '铁棍山药', qty: '150g', group: '蔬菜菌菇' }, { name: '干黑木耳', qty: '10g', group: '豆制品干货' }, { name: '胡萝卜', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'v9', name: '番茄炒鸡蛋(少糖少油)', cat: '素菜豆类', style: '通用', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '低GI'], gi: 'low', tip: '国民家常菜！孕25周控糖期建议不放白糖，选用自然熟透沙瓤番茄就很鲜甜。', ingredients: [{ name: '熟番茄', qty: '2个', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '2个', group: '肉蛋奶' }, { name: '香葱', qty: '1根', group: '蔬菜菌菇' }] },
+      { id: 'v10', name: '大葱炒鸡蛋 / 虾皮炒西葫芦', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '高钙', '低GI'], gi: 'low', tip: '地道北方快手菜！鸡蛋完全炒熟，若炒西葫芦加一小撮淡干虾皮更补钙。', ingredients: [{ name: '嫩西葫芦', qty: '250g', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '2个', group: '肉蛋奶' }, { name: '大葱', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'v11', name: '香菇油菜', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '小油菜钙含量高，配鲜香菇焖炒，简单快手又下饭。', ingredients: [{ name: '小油菜', qty: '250g', group: '蔬菜菌菇' }, { name: '鲜香菇', qty: '5朵', group: '蔬菜菌菇' }] },
+      { id: 'v12', name: '清炒莴笋丝木耳', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '江南脆爽时蔬！莴笋富含叶酸与钾元素，有助于缓解孕中期下肢轻度浮肿。', ingredients: [{ name: '嫩莴笋', qty: '250g', group: '蔬菜菌菇' }, { name: '干黑木耳', qty: '10g', group: '豆制品干货' }] },
+      { id: 'v13', name: '芹菜炒香干', cat: '素菜豆类', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '豆干补植物蛋白与钙质，芹菜高纤维且有助于孕期平稳血压。', ingredients: [{ name: '香干/熏豆腐干', qty: '150g', group: '豆制品干货' }, { name: '西芹/香芹', qty: '200g', group: '蔬菜菌菇' }] },
+      { id: 'v14', name: '蒜蓉白灼秋葵', cat: '素菜豆类', style: '通用', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '高钙', '低GI'], gi: 'low', tip: '秋葵粘液与膳食纤维对缓解孕中期便秘非常友好，热量极低。', ingredients: [{ name: '鲜秋葵', qty: '200g', group: '蔬菜菌菇' }, { name: '大蒜', qty: '3瓣', group: '蔬菜菌菇' }] },
+      { id: 'v15', name: '凉拌木耳腐竹黄瓜(焯水现拌)', cat: '素菜豆类', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '清爽解腻！腐竹和木耳务必沸水焯熟，现拌现吃不要隔夜，控盐少油。', ingredients: [{ name: '干腐竹', qty: '40g', group: '豆制品干货' }, { name: '干黑木耳', qty: '10g', group: '豆制品干货' }, { name: '黄瓜', qty: '1根', group: '蔬菜菌菇' }] },
+
+      // === 营养汤羹 ===
+      { id: 's1', name: '鲜排骨竹笋百叶汤(孕期版腌笃鲜)', cat: '营养汤羹', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '江南招牌腌笃鲜改良！孕期忌高盐腊肉咸肉，改用全鲜猪排骨+春笋/冬笋(先焯水去涩)+百叶结炖出奶白鲜汤！', ingredients: [{ name: '鲜猪肋排', qty: '300g', group: '肉蛋奶' }, { name: '鲜春笋/冬笋', qty: '150g', group: '蔬菜菌菇' }, { name: '百叶结', qty: '100g', group: '豆制品干货' }] },
+      { id: 's2', name: '鲫鱼白萝卜丝奶白汤', cat: '营养汤羹', style: '江南', meals: ['lunch', 'dinner'], tags: ['高钙', '优质蛋白', 'DHA', '低GI'], gi: 'low', tip: '苏杭经典滋补汤！鱼肉补DHA、白萝卜解胀气，喝汤同时记得多吃鱼肉和豆腐。', ingredients: [{ name: '鲜鲫鱼', qty: '1条(约350g)', group: '肉蛋奶' }, { name: '白萝卜', qty: '150g', group: '蔬菜菌菇' }, { name: '嫩豆腐', qty: '100g', group: '豆制品干货' }] },
+      { id: 's3', name: '西红柿青菜蛋花疙瘩汤(全麦面)', cat: '营养汤羹', style: '北方', meals: ['dinner', 'breakfast'], tags: ['优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '北方妈妈最爱的暖胃汤！用全麦面粉搅小疙瘩更控糖，加西红柿、青菜和蛋花，晚饭喝一碗特别舒服。', ingredients: [{ name: '全麦面粉', qty: '40g', group: '粮油主食' }, { name: '番茄', qty: '1个', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '小白菜/菠菜(焯水)', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 's4', name: '紫菜虾皮蛋花汤', cat: '营养汤羹', style: '通用', meals: ['lunch', 'dinner'], tags: ['高钙', '低GI'], gi: 'low', tip: '5分钟快手高钙汤！紫菜补碘，选淡干低盐虾皮，洗净同煮不额外多放盐。', ingredients: [{ name: '免洗紫菜', qty: '10g', group: '豆制品干货' }, { name: '淡干虾皮', qty: '10g', group: '肉蛋奶' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }] },
+      { id: 's5', name: '冬瓜海带排骨汤(去浮油)', cat: '营养汤羹', style: '北方', meals: ['lunch', 'dinner'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '孕25周后防下肢水肿好汤！冬瓜利水、海带补碘补钙，盛汤前撇去浮油。', ingredients: [{ name: '猪排骨', qty: '250g', group: '肉蛋奶' }, { name: '冬瓜', qty: '200g', group: '蔬菜菌菇' }, { name: '鲜海带结', qty: '80g', group: '豆制品干货' }] },
+      { id: 's6', name: '山药排骨玉米汤(去浮油)', cat: '营养汤羹', style: '通用', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '膳食纤维'], gi: 'low', tip: '南北都爱的清甜炖汤；汤里的铁棍山药和玉米可替代部分米饭主食。', ingredients: [{ name: '猪肋排', qty: '300g', group: '肉蛋奶' }, { name: '铁棍山药', qty: '150g', group: '蔬菜菌菇' }, { name: '甜玉米', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 's7', name: '菠菜猪肝瘦肉汤', cat: '营养汤羹', style: '通用', meals: ['lunch'], tags: ['补铁', '优质蛋白', '低GI'], gi: 'low', tip: '补铁好汤！菠菜先单独焯水去草酸，猪肝切片泡水去血水后下锅煮透。', ingredients: [{ name: '猪瘦肉', qty: '60g', group: '肉蛋奶' }, { name: '鲜猪肝', qty: '40g', group: '肉蛋奶' }, { name: '菠菜', qty: '120g', group: '蔬菜菌菇' }] },
+      { id: 's8', name: '冬瓜老鸭汤(去皮去油)', cat: '营养汤羹', style: '江南', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '低GI'], gi: 'low', tip: '江南滋阴清热名汤！鸭肉去皮炖煮不油腻，搭配冬瓜姜片，非常适合容易口干上火的孕妈。', ingredients: [{ name: '老鸭肉(去皮)', qty: '350g', group: '肉蛋奶' }, { name: '冬瓜', qty: '250g', group: '蔬菜菌菇' }, { name: '生姜', qty: '4片', group: '蔬菜菌菇' }] },
+      { id: 's9', name: '番茄金针菇豆腐汤', cat: '营养汤羹', style: '通用', meals: ['lunch', 'dinner'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '纯素开胃快手汤，酸甜适口，补钙又补维C。', ingredients: [{ name: '番茄', qty: '1个', group: '蔬菜菌菇' }, { name: '金针菇', qty: '100g', group: '蔬菜菌菇' }, { name: '北豆腐', qty: '100g', group: '豆制品干货' }] },
+
+      // === 主食杂粮 ===
+      { id: 'g1', name: '黄金二米饭(大米+小米)', cat: '主食杂粮', style: '北方', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '大米与黄小米2:1蒸饭，比纯白米饭更养胃且增加B族维生素，口感软糯不扎嘴。', ingredients: [{ name: '大米', qty: '60g', group: '粮油主食' }, { name: '黄小米', qty: '30g', group: '粮油主食' }] },
+      { id: 'g2', name: '三色糙米杂粮饭', cat: '主食杂粮', style: '江南', meals: ['lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '糖耐期控糖首选米饭！大米与三色糙米1:1提前浸泡2小时再蒸，配江南炒菜很搭。', ingredients: [{ name: '大米', qty: '45g', group: '粮油主食' }, { name: '三色糙米', qty: '45g', group: '粮油主食' }] },
+      { id: 'g3', name: '玉米面小窝头 / 贴饼子', cat: '主食杂粮', style: '北方', meals: ['breakfast', 'lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '经典北方杂粮主食！比精白面馒头升糖慢很多，配白菜豆腐炖丸子或京酱肉丝绝配。', ingredients: [{ name: '玉米面杂粮窝头', qty: '2个(约80g)', group: '粮油主食' }] },
+      { id: 'g4', name: '蒸铁棍山药+玉米段(代主食)', cat: '主食杂粮', style: '通用', meals: ['breakfast', 'lunch', 'dinner'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '粗粮直接上锅蒸，天然抗性淀粉多、升糖慢，晚餐吃1段玉米+1段山药特别舒服。', ingredients: [{ name: '铁棍山药', qty: '100g', group: '蔬菜菌菇' }, { name: '甜/糯玉米', qty: '半根', group: '蔬菜菌菇' }] },
+      { id: 'g5', name: '西红柿鸡蛋打卤荞麦面', cat: '主食杂粮', style: '北方', meals: ['lunch', 'dinner'], tags: ['优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '爱吃面食的北方准妈妈控糖版！用纯荞麦面或全麦手擀面代替白面条，浇番茄鸡蛋木耳卤。', ingredients: [{ name: '纯荞麦面', qty: '70g', group: '粮油主食' }, { name: '番茄', qty: '1个', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }] },
+      { id: 'g6', name: '红豆藜麦饭', cat: '主食杂粮', style: '江南', meals: ['lunch', 'dinner'], tags: ['补铁', '膳食纤维', '优质蛋白', '低GI'], gi: 'low', tip: '藜麦含全谱氨基酸，红豆补铁消肿，提前泡好与大米同焖即可。', ingredients: [{ name: '大米', qty: '50g', group: '粮油主食' }, { name: '三色藜麦', qty: '20g', group: '粮油主食' }, { name: '红豆', qty: '15g', group: '豆制品干货' }] },
+      { id: 'g7', name: '全麦虾皮西葫芦鸡蛋馅饼(少油烙)', cat: '主食杂粮', style: '北方', meals: ['breakfast', 'lunch', 'dinner'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '北方家常面点控糖版！全麦面皮薄馅大，电饼铛刷薄油烙至两面金黄熟透。', ingredients: [{ name: '全麦面粉', qty: '50g', group: '粮油主食' }, { name: '西葫芦', qty: '100g', group: '蔬菜菌菇' }, { name: '鸡蛋', qty: '1个', group: '肉蛋奶' }, { name: '淡干虾皮', qty: '5g', group: '肉蛋奶' }] },
+
+      // === 加餐水果 ===
+      { id: 'sn1', name: '无糖希腊酸奶+蓝莓', cat: '加餐水果', style: '通用', meals: ['snack1', 'snack2'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '神仙控糖加餐！无糖酸奶补钙和益生菌，蓝莓抗氧化护眼，糖耐期也能放心吃。', ingredients: [{ name: '无蔗糖酸奶', qty: '150g', group: '肉蛋奶' }, { name: '蓝莓', qty: '50g', group: '水果坚果' }] },
+      { id: 'sn2', name: '原味核桃2颗+巴旦木8颗+纯牛奶', cat: '加餐水果', style: '通用', meals: ['snack1', 'snack2'], tags: ['高钙', 'DHA', '优质蛋白', '低GI'], gi: 'low', tip: '选原味无盐烘焙坚果，补亚麻酸(DHA前体)与钙质，每天一小把不过量。', ingredients: [{ name: '原味核桃仁', qty: '15g(约2颗)', group: '水果坚果' }, { name: '原味巴旦木', qty: '10g', group: '水果坚果' }, { name: '纯牛奶', qty: '200ml', group: '肉蛋奶' }] },
+      { id: 'sn3', name: '绿心/黄心猕猴桃 1–2个', cat: '加餐水果', style: '通用', meals: ['snack1', 'snack2'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '维C和叶酸含量超高，升糖指数(GI)低、润肠通便效果超好！', ingredients: [{ name: '猕猴桃', qty: '2个', group: '水果坚果' }] },
+      { id: 'sn4', name: '银耳百合雪梨羹(无糖/代糖)', cat: '加餐水果', style: '江南', meals: ['snack2'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '江南润肺甜汤无糖版！不放冰糖、靠半个雪梨自然清甜，孕期干燥季润燥首选（不吃酒酿圆子）。', ingredients: [{ name: '干银耳', qty: '10g', group: '豆制品干货' }, { name: '鲜百合', qty: '20g', group: '蔬菜菌菇' }, { name: '雪梨', qty: '半个', group: '水果坚果' }] },
+      { id: 'sn5', name: '无糖黑芝麻核桃糊(冲泡)', cat: '加餐水果', style: '江南', meals: ['snack2', 'breakfast'], tags: ['高钙', '优质蛋白', '低GI'], gi: 'low', tip: '江南人最爱的补钙小点！看配料表选纯黑芝麻核桃粉(无白砂糖)，防孕中期夜间小腿抽筋。', ingredients: [{ name: '无糖黑芝麻核桃粉', qty: '25g', group: '粮油主食' }] },
+      { id: 'sn6', name: '脆甜苹果 1个 + 10粒原味花生', cat: '加餐水果', style: '北方', meals: ['snack1', 'snack2'], tags: ['膳食纤维', '低GI'], gi: 'low', tip: '北方应季苹果配原味花生同吃，延缓血糖上升，顶饿健康。', ingredients: [{ name: '苹果', qty: '1个(约180g)', group: '水果坚果' }, { name: '原味烘烤花生', qty: '15g', group: '水果坚果' }] },
+      { id: 'sn7', name: '红心柚子 2–3瓣 + 水煮毛豆', cat: '加餐水果', style: '江南', meals: ['snack1', 'snack2'], tags: ['高钙', '优质蛋白', '膳食纤维', '低GI'], gi: 'low', tip: '柚子是公认低GI水果，少盐水煮毛豆富含叶酸、植物蛋白与钙。', ingredients: [{ name: '红心柚子', qty: '150g', group: '水果坚果' }, { name: '带壳毛豆', qty: '80g', group: '蔬菜菌菇' }] },
+      { id: 'sn8', name: '草莓 8颗 + 纯牛奶', cat: '加餐水果', style: '通用', meals: ['snack1', 'snack2'], tags: ['高钙', '低GI'], gi: 'low', tip: '草莓含糖量低、维C丰富，流水淡盐水冲洗干净即可。', ingredients: [{ name: '新鲜草莓', qty: '120g', group: '水果坚果' }, { name: '纯牛奶', qty: '200ml', group: '肉蛋奶' }] },
+      { id: 'sn9', name: '蒸桂花铁棍山药(淋少许无糖酸奶)', cat: '加餐水果', style: '江南', meals: ['snack2'], tags: ['高钙', '膳食纤维', '低GI'], gi: 'low', tip: '传统桂花糖藕含糖太高，孕期改为蒸山药配无糖酸奶与几粒干桂花，香甜不升糖。', ingredients: [{ name: '铁棍山药', qty: '100g', group: '蔬菜菌菇' }, { name: '无糖酸奶', qty: '80g', group: '肉蛋奶' }] }
+    ];
+
+    const DEFAULT_WEEK_PLAN = {
+      mon: { breakfast: ['b2'], snack1: ['sn3'], lunch: ['m1', 'v1', 's1', 'g2'], snack2: ['sn2'], dinner: ['m5', 'v3', 's3', 'g3'] },
+      tue: { breakfast: ['b1'], snack1: ['sn1'], lunch: ['m3', 'v4', 's4', 'g1'], snack2: ['sn5'], dinner: ['m2', 'v2', 's2', 'g6'] },
+      wed: { breakfast: ['b6'], snack1: ['sn6'], lunch: ['m6', 'v12', 's9', 'g2'], snack2: ['sn4'], dinner: ['m7', 'v11', 's5', 'g1'] },
+      thu: { breakfast: ['b3'], snack1: ['sn8'], lunch: ['m4', 'v5', 's6', 'g2'], snack2: ['sn2'], dinner: ['m9', 'v6', 'g3'] },
+      fri: { breakfast: ['b5'], snack1: ['sn7'], lunch: ['m8', 'v7', 's8', 'g6'], snack2: ['sn9'], dinner: ['m13', 'v15', 's4', 'g4'] },
+      sat: { breakfast: ['b7'], snack1: ['sn1'], lunch: ['m10', 'v8', 's2', 'g2'], snack2: ['sn5'], dinner: ['m15', 'v10', 's3', 'g7'] },
+      sun: { breakfast: ['b4'], snack1: ['sn3'], lunch: ['m17', 'v13', 's1', 'g1'], snack2: ['sn2'], dinner: ['m12', 'v14', 's5', 'g5'] }
+    };
+
+    const STORAGE_KEY = 'preg25_mobile_web_v1';
+
+    let state = {
+      activeTab: 'planner',
+      selectedDay: 'mon',
+      flavorMode: 'mix',
+      sugarMode: false,
+      showWeekOverview: false,
+      libStyle: '全部口味',
+      libCategory: '全部',
+      libTag: '全部',
+      weekPlan: JSON.parse(JSON.stringify(DEFAULT_WEEK_PLAN)),
+      customDishes: [],
+      groceryDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+      checkedIngredients: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              ...parsed,
+              weekPlan: parsed.weekPlan || state.weekPlan,
+              customDishes: Array.isArray(parsed.customDishes) ? parsed.customDishes : [],
+              groceryDays: Array.isArray(parsed.groceryDays) && parsed.groceryDays.length ? parsed.groceryDays : state.groceryDays,
+              checkedIngredients: parsed.checkedIngredients || {}
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getAllDishes() {
+      return [...state.customDishes, ...BUILTIN_DISHES];
+    }
+
+    function getDishById(id) {
+      return getAllDishes().find(d => d.id === id);
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      ['planner', 'library', 'grocery', 'guide'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabId);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      if (tabId === 'planner') renderPlanner();
+      if (tabId === 'library') renderLibrary();
+      if (tabId === 'grocery') renderGrocery();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function cycleFlavorMode() {
+      const order = ['mix', '江南', '北方'];
+      state.flavorMode = order[(order.indexOf(state.flavorMode) + 1) % order.length];
+      saveState();
+      renderHeaderControls();
+      const labels = { mix: '南北混合', '江南': '偏江南清鲜', '北方': '偏北方家常' };
+      showToast(`已切换：${labels[state.flavorMode]}，点「✨ 智能排本周」即可生成`);
+    }
+
+    function matchesFlavorMode(dish) {
+      if (state.flavorMode === 'mix') return true;
+      return dish.style === state.flavorMode || dish.style === '通用';
+    }
+
+    function toggleSugarMode() {
+      state.sugarMode = !state.sugarMode;
+      saveState();
+      renderHeaderControls();
+      renderPlanner();
+      if (state.activeTab === 'library') renderLibrary();
+      showToast(state.sugarMode ? '已开启糖耐控糖模式（低GI优先）' : '已关闭控糖模式');
+    }
+
+    function renderHeaderControls() {
+      const fBtn = document.getElementById('btn-flavor-mode');
+      const map = { mix: '🥢 南北混合', '江南': '🥢 偏江南清鲜', '北方': '🥢 偏北方家常' };
+      fBtn.textContent = map[state.flavorMode] || map.mix;
+      fBtn.classList.toggle('btn-active-primary', state.flavorMode !== 'mix');
+
+      const sBtn = document.getElementById('btn-sugar-mode');
+      sBtn.textContent = state.sugarMode ? '🩸 控糖：已开' : '🩸 控糖：关';
+      sBtn.classList.toggle('btn-active-success', state.sugarMode);
+    }
+
+    function selectDay(dayId) {
+      state.selectedDay = dayId;
+      saveState();
+      renderPlanner();
+    }
+
+    function renderPlanner() {
+      document.getElementById('day-strip').innerHTML = DAYS.map(d => {
+        const dp = state.weekPlan[d.id] || {};
+        const cnt = Object.values(dp).reduce((a, b) => a + (b ? b.length : 0), 0);
+        return `
+          <button class="day-pill ${d.id === state.selectedDay ? 'active' : ''}" onclick="selectDay('${d.id}')">
+            <div class="d-name">${d.label}</div>
+            <div class="d-cnt">${cnt}道</div>
+          </button>
+        `;
+      }).join('');
+
+      renderDailyNutrition();
+
+      const ov = document.getElementById('week-overview-panel');
+      ov.classList.toggle('hidden', !state.showWeekOverview);
+      if (state.showWeekOverview) renderWeekOverview();
+
+      const dayPlan = state.weekPlan[state.selectedDay] || {};
+      document.getElementById('meal-slots-container').innerHTML = MEAL_SLOTS.map(slot => {
+        const ids = dayPlan[slot.id] || [];
+        const dishes = ids.map(id => getDishById(id)).filter(Boolean);
+        const body = dishes.length
+          ? dishes.map((d, idx) => renderDishRow(d, slot.id, idx)).join('')
+          : `<div class="empty-slot">暂未选菜，点击「🎲 帮我选」或「+ 选菜」</div>`;
+
+        return `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:4px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <span>${slot.icon}</span>
+                  <h3 class="card-title">${slot.label}</h3>
+                  <span class="muted">(${dishes.length})</span>
+                </div>
+                <p class="muted" style="margin:2px 0 0;">${slot.hint}</p>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="btn btn-soft" onclick="quickAddRandomToSlot('${slot.id}')">🎲 帮我选</button>
+                <button class="btn btn-primary" onclick="openPickerModal('${slot.id}')">+ 选菜</button>
+              </div>
+            </div>
+            <div class="slot-list">${body}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDishRow(dish, slotId, idx) {
+      const styleTag = dish.style && dish.style !== '通用' ? `<span class="tag">${escHtml(dish.style)}</span>` : '';
+      const giWarn = state.sugarMode && dish.gi === 'mid' ? `<span class="tag tag-warn">中GI适量</span>` : '';
+      const tags = dish.tags.slice(0, 3).map(t => `<span class="tag tag-nutri">${escHtml(t)}</span>`).join('');
+      return `
+        <div class="dish-row">
+          <div class="dish-info" onclick="openDetailModal('${dish.id}')">
+            <div class="dish-name">
+              <span>${escHtml(dish.name)}</span>
+              ${styleTag}
+              ${giWarn}
+            </div>
+            <div class="tag-row">
+              <span class="muted" style="margin-right:2px;">${escHtml(dish.cat)}</span>
+              ${tags}
+            </div>
+          </div>
+          <div class="dish-actions">
+            <button class="btn" onclick="swapDishInSlot('${slotId}', ${idx})">换一换</button>
+            <button class="btn btn-danger" onclick="removeDishFromSlot('${slotId}', ${idx})">✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyNutrition() {
+      const dp = state.weekPlan[state.selectedDay] || {};
+      const dishes = Object.values(dp).flat().map(id => getDishById(id)).filter(Boolean);
+      const counts = { '补铁': 0, '高钙': 0, '优质蛋白': 0, 'DHA': 0, '膳食纤维': 0 };
+      let midCount = 0;
+      dishes.forEach(d => {
+        d.tags.forEach(t => { if (counts[t] !== undefined) counts[t]++; });
+        if (d.gi === 'mid') midCount++;
+      });
+
+      const badges = Object.entries(counts).map(([k, v]) =>
+        `<span class="tag ${v > 0 ? 'tag-ok' : ''}">${v > 0 ? '✓' : '○'} ${k} ${v}</span>`
+      ).join('');
+
+      const missing = Object.entries(counts).filter(([, v]) => v === 0).map(([k]) => k);
+      let advice = '';
+      if (!dishes.length) advice = '今日还未排菜，可点上方「✨ 智能排本周」快速生成。';
+      else if (!missing.length) advice = state.sugarMode && midCount > 1 ? `营养齐全！今日有${midCount}道中GI菜品，注意控制主食分量。` : '今日补铁、高钙、蛋白、DHA与膳食纤维搭配很均衡！';
+      else advice = `小提醒：今日暂缺「${missing.slice(0, 2).join('、')}」，可在正餐补充。`;
+
+      document.getElementById('daily-nutrition-bar').innerHTML = `
+        <div class="tag-row">${badges}</div>
+        <p class="muted" style="margin:6px 0 0;">${advice}</p>
+      `;
+    }
+
+    function toggleWeekOverview() {
+      state.showWeekOverview = !state.showWeekOverview;
+      saveState();
+      renderPlanner();
+    }
+
+    function renderWeekOverview() {
+      document.getElementById('week-overview-grid').innerHTML = DAYS.map(d => {
+        const dp = state.weekPlan[d.id] || {};
+        const lines = MEAL_SLOTS.map(s => {
+          const names = (dp[s.id] || []).map(id => getDishById(id)?.name).filter(Boolean);
+          return `<div class="truncate-line"><strong style="color:var(--text);">${s.label}：</strong>${names.length ? escHtml(names.join('、')) : '—'}</div>`;
+        }).join('');
+        return `
+          <div class="overview-item ${d.id === state.selectedDay ? 'active' : ''}" onclick="selectDay('${d.id}')">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <strong style="font-size:13px;">${d.label}</strong>
+              <span class="link-text" style="font-size:12px;">编辑 →</span>
+            </div>
+            ${lines}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeDishFromSlot(slotId, idx) {
+      const arr = state.weekPlan[state.selectedDay][slotId] || [];
+      arr.splice(idx, 1);
+      saveState();
+      renderPlanner();
+    }
+
+    function swapDishInSlot(slotId, idx) {
+      const arr = state.weekPlan[state.selectedDay][slotId] || [];
+      const curId = arr[idx];
+      const curDish = getDishById(curId);
+      const slot = MEAL_SLOTS.find(s => s.id === slotId);
+      const all = getAllDishes();
+
+      let candidates = all.filter(d => {
+        if (d.id === curId || arr.includes(d.id)) return false;
+        if (!matchesFlavorMode(d)) return false;
+        if (state.sugarMode && d.gi === 'mid') return false;
+        if (curDish && d.cat === curDish.cat) return true;
+        return d.meals && d.meals.includes(slotId);
+      });
+      if (!candidates.length) {
+        candidates = all.filter(d => d.id !== curId && !arr.includes(d.id) && slot.defaultCats.includes(d.cat));
+      }
+      if (!candidates.length) return showToast('暂无更多可替换菜品');
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
+      arr[idx] = next.id;
+      saveState();
+      renderPlanner();
+      showToast(`已换为：${next.name}`);
+    }
+
+    function quickAddRandomToSlot(slotId) {
+      const dp = state.weekPlan[state.selectedDay];
+      if (!dp[slotId]) dp[slotId] = [];
+      const existing = dp[slotId];
+      const slot = MEAL_SLOTS.find(s => s.id === slotId);
+
+      let candidates = getAllDishes().filter(d => {
+        if (existing.includes(d.id)) return false;
+        if (!matchesFlavorMode(d)) return false;
+        if (state.sugarMode && d.gi === 'mid') return false;
+        return (d.meals && d.meals.includes(slotId)) || slot.defaultCats.includes(d.cat);
+      });
+      if (!candidates.length) {
+        candidates = getAllDishes().filter(d => !existing.includes(d.id) && ((d.meals && d.meals.includes(slotId)) || slot.defaultCats.includes(d.cat)));
+      }
+      if (!candidates.length) return showToast('本餐菜品已较多，请点「+ 选菜」挑选');
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      dp[slotId].push(pick.id);
+      saveState();
+      renderPlanner();
+      showToast(`已加入：${pick.name}`);
+    }
+
+    function clearCurrentDay() {
+      state.weekPlan[state.selectedDay] = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] };
+      saveState();
+      renderPlanner();
+      showToast(`已清空${DAYS.find(d => d.id === state.selectedDay)?.label}菜单`);
+    }
+
+    function clearAllWeek() {
+      DAYS.forEach(d => { state.weekPlan[d.id] = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] }; });
+      saveState();
+      renderPlanner();
+      showToast('已清空整周菜单');
+    }
+
+    function autoPlanWeek() {
+      const all = getAllDishes();
+      const filterPool = (cats, mealId) => {
+        let pool = all.filter(d => cats.includes(d.cat) && (!mealId || !d.meals || d.meals.includes(mealId)));
+        const fPool = pool.filter(d => matchesFlavorMode(d));
+        if (fPool.length) pool = fPool;
+        if (state.sugarMode) {
+          const lPool = pool.filter(d => d.gi === 'low');
+          if (lPool.length) pool = lPool;
+        }
+        return pool;
+      };
+      const pickOne = (pool, avoid = []) => {
+        const avail = pool.filter(d => !avoid.includes(d.id));
+        const use = avail.length ? avail : pool;
+        return use[Math.floor(Math.random() * use.length)]?.id;
+      };
+
+      const breakfasts = filterPool(['早餐'], 'breakfast');
+      const snacks = filterPool(['加餐水果']);
+      const meats = filterPool(['荤菜鱼虾']);
+      const vegs = filterPool(['素菜豆类']);
+      const soups = filterPool(['营养汤羹']);
+      const grains = filterPool(['主食杂粮']);
+
+      let prevMeat = [], prevVeg = [];
+      DAYS.forEach(d => {
+        const lm = pickOne(meats, prevMeat);
+        const dm = pickOne(meats, [...prevMeat, lm]);
+        const lv = pickOne(vegs, prevVeg);
+        const dv = pickOne(vegs, [...prevVeg, lv]);
+        const ls = pickOne(soups);
+        const ds = pickOne(soups, [ls]);
+        const lg = pickOne(grains);
+        const dg = pickOne(grains, [lg]);
+        const sn1 = pickOne(snacks);
+        const sn2 = pickOne(snacks, [sn1]);
+        prevMeat = [lm, dm].filter(Boolean);
+        prevVeg = [lv, dv].filter(Boolean);
+        state.weekPlan[d.id] = {
+          breakfast: [pickOne(breakfasts)].filter(Boolean),
+          snack1: [sn1].filter(Boolean),
+          lunch: [lm, lv, ls, lg].filter(Boolean),
+          snack2: [sn2].filter(Boolean),
+          dinner: [dm, dv, ds, dg].filter(Boolean)
+        };
+      });
+      saveState();
+      renderPlanner();
+      const fLabel = state.flavorMode === 'mix' ? '江南+北方' : `偏${state.flavorMode}`;
+      showToast(`已生成「${fLabel}${state.sugarMode ? '+低GI控糖' : ''}」一周食谱！`);
+    }
+
+    function copyDayMenuToClipboard() {
+      const dayLabel = DAYS.find(d => d.id === state.selectedDay)?.label;
+      const dp = state.weekPlan[state.selectedDay] || {};
+      const lines = [`【孕25周 · ${dayLabel}菜单】`];
+      MEAL_SLOTS.forEach(slot => {
+        const names = (dp[slot.id] || []).map(id => getDishById(id)?.name).filter(Boolean);
+        lines.push(`${slot.icon} ${slot.label}：${names.length ? names.join('、') : '待定'}`);
+      });
+      copyText(lines.join('\n'), `已复制${dayLabel}菜单，去微信发给家人吧！`);
+    }
+
+    // === PICKER MODAL ===
+    let pickerTargetSlot = 'lunch';
+    let pickerFilterCat = '推荐';
+
+    function openPickerModal(slotId) {
+      pickerTargetSlot = slotId;
+      pickerFilterCat = '推荐';
+      const dayLabel = DAYS.find(d => d.id === state.selectedDay)?.label;
+      const slot = MEAL_SLOTS.find(s => s.id === slotId);
+      document.getElementById('picker-title').textContent = `为 ${dayLabel} · ${slot.label} 选菜`;
+      document.getElementById('picker-subtitle').textContent = slot.hint;
+      document.getElementById('picker-search').value = '';
+      document.getElementById('picker-modal').classList.remove('hidden');
+      renderPickerFilters();
+      renderPickerList();
+    }
+
+    function closePickerModal() {
+      document.getElementById('picker-modal').classList.add('hidden');
+    }
+
+    function renderPickerFilters() {
+      const filters = ['推荐', '江南', '北方', '全部', '早餐', '荤菜鱼虾', '素菜豆类', '营养汤羹', '主食杂粮', '加餐水果', '补铁', '高钙', 'DHA'];
+      document.getElementById('picker-filters').innerHTML = filters.map(f =>
+        `<button class="filter-pill ${pickerFilterCat === f ? 'active' : ''}" onclick="setPickerFilter('${f}')">${f}</button>`
+      ).join('');
+    }
+
+    function setPickerFilter(f) {
+      pickerFilterCat = f;
+      renderPickerFilters();
+      renderPickerList();
+    }
+
+    function renderPickerList() {
+      const q = document.getElementById('picker-search').value.trim().toLowerCase();
+      const slot = MEAL_SLOTS.find(s => s.id === pickerTargetSlot);
+      const selectedIds = state.weekPlan[state.selectedDay][pickerTargetSlot] || [];
+
+      let list = getAllDishes().filter(d => {
+        if (q) {
+          const hit = d.name.toLowerCase().includes(q) || d.ingredients.some(i => i.name.toLowerCase().includes(q));
+          if (!hit) return false;
+        }
+        if (pickerFilterCat === '推荐') return (d.meals && d.meals.includes(pickerTargetSlot)) || slot.defaultCats.includes(d.cat);
+        if (pickerFilterCat === '全部') return true;
+        if (pickerFilterCat === '江南' || pickerFilterCat === '北方') return d.style === pickerFilterCat;
+        if (['补铁', '高钙', 'DHA'].includes(pickerFilterCat)) return d.tags.includes(pickerFilterCat);
+        return d.cat === pickerFilterCat;
+      });
+
+      if (state.sugarMode) list.sort((a, b) => (a.gi === 'low' ? -1 : 1) - (b.gi === 'low' ? -1 : 1));
+
+      const box = document.getElementById('picker-list');
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-slot">没有匹配菜品，可切换分类或在菜谱库添加自家菜品</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(d => {
+        const picked = selectedIds.includes(d.id);
+        const styleTag = d.style && d.style !== '通用' ? `<span class="tag">${escHtml(d.style)}</span>` : '';
+        const giTag = d.gi === 'low' ? `<span class="tag tag-ok">低GI</span>` : `<span class="tag tag-warn">中GI</span>`;
+        return `
+          <div class="dish-row" style="${picked ? 'border-color:var(--primary);' : ''}">
+            <div class="dish-info" onclick="openDetailModal('${d.id}')">
+              <div class="dish-name">${escHtml(d.name)} ${styleTag} ${giTag}</div>
+              <div class="tag-row">
+                ${d.tags.map(t => `<span class="tag tag-nutri">${escHtml(t)}</span>`).join('')}
+              </div>
+              <p class="muted" style="margin:4px 0 0;">${escHtml(d.tip)}</p>
+            </div>
+            <button class="btn ${picked ? 'btn-soft' : 'btn-primary'}" onclick="togglePickDish('${d.id}')">
+              ${picked ? '✓ 已选' : '+ 加入'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePickDish(dishId) {
+      const dp = state.weekPlan[state.selectedDay];
+      if (!dp[pickerTargetSlot]) dp[pickerTargetSlot] = [];
+      const arr = dp[pickerTargetSlot];
+      const idx = arr.indexOf(dishId);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(dishId);
+      saveState();
+      renderPickerList();
+      renderPlanner();
+    }
+
+    // === TAB 2: LIBRARY ===
+    function renderLibrary() {
+      document.getElementById('lib-style-filters').innerHTML = FLAVOR_STYLES.map(s => {
+        const label = s === '江南' ? '🥢 江南清鲜' : s === '北方' ? '🥢 北方家常' : s === '通用' ? '南北通用' : '全部口味';
+        return `<button class="filter-pill ${state.libStyle === s ? 'active' : ''}" onclick="setLibStyle('${s}')">${label}</button>`;
+      }).join('');
+
+      document.getElementById('lib-cat-filters').innerHTML = CATEGORIES.map(c =>
+        `<button class="filter-pill ${state.libCategory === c ? 'active' : ''}" onclick="setLibCat('${c}')">${c}</button>`
+      ).join('');
+
+      document.getElementById('lib-tag-filters').innerHTML = NUTRITION_TAGS.map(t =>
+        `<button class="filter-pill ${state.libTag === t ? 'active' : ''}" onclick="setLibTag('${t}')">${t === '全部' ? '不限营养' : '#' + t}</button>`
+      ).join('');
+
+      const q = (document.getElementById('lib-search').value || '').trim().toLowerCase();
+      const list = getAllDishes().filter(d => {
+        if (state.libStyle !== '全部口味' && (d.style || '通用') !== state.libStyle) return false;
+        if (state.libCategory !== '全部' && d.cat !== state.libCategory) return false;
+        if (state.libTag !== '全部' && !d.tags.includes(state.libTag)) return false;
+        if (state.sugarMode && d.gi !== 'low') return false;
+        if (q) {
+          const hit = d.name.toLowerCase().includes(q) || d.ingredients.some(i => i.name.toLowerCase().includes(q)) || (d.tip || '').toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('lib-count-bar').textContent = `共 ${list.length} 道菜品${state.sugarMode ? '（已开启控糖筛选，仅显示低GI）' : ''}`;
+      const grid = document.getElementById('lib-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="card empty-slot">未找到符合条件的菜品，可切换筛选条件或添加自家菜品</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(d => {
+        const styleText = d.style === '江南' ? '江南清鲜' : d.style === '北方' ? '北方家常' : '南北通用';
+        const isCustom = String(d.id).startsWith('custom_');
+        return `
+          <div class="lib-card" onclick="openDetailModal('${d.id}')">
+            <div class="lib-card-top">
+              <h3 class="lib-card-title">${escHtml(d.name)}</h3>
+              <span class="tag">${escHtml(d.cat)}</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">${styleText}</span>
+              <span class="tag ${d.gi === 'low' ? 'tag-ok' : 'tag-warn'}">${d.gi === 'low' ? '低GI' : '中GI'}</span>
+              ${d.tags.map(t => `<span class="tag tag-nutri">${escHtml(t)}</span>`).join('')}
+              ${isCustom ? `<span class="tag" style="border-color:var(--primary);color:var(--primary);">自定义</span>` : ''}
+            </div>
+            <p class="muted" style="margin:0;">${escHtml(d.tip)}</p>
+            <div class="lib-card-foot">
+              <span class="truncate-line">食材：${escHtml(d.ingredients.map(i => i.name).join('、'))}</span>
+              <span class="link-text">详情/加入 →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLibStyle(s) { state.libStyle = s; saveState(); renderLibrary(); }
+    function setLibCat(c) { state.libCategory = c; saveState(); renderLibrary(); }
+    function setLibTag(t) { state.libTag = t; saveState(); renderLibrary(); }
+
+    // === DETAIL MODAL ===
+    let activeDetailDishId = null;
+
+    function openDetailModal(dishId) {
+      const dish = getDishById(dishId);
+      if (!dish) return;
+      activeDetailDishId = dishId;
+      const styleText = dish.style === '江南' ? '江南清鲜' : dish.style === '北方' ? '北方家常' : '南北通用';
+      document.getElementById('detail-name').textContent = dish.name;
+      document.getElementById('detail-badges').innerHTML = [
+        `<span class="tag">${styleText}</span>`,
+        `<span class="tag">${escHtml(dish.cat)}</span>`,
+        `<span class="tag ${dish.gi === 'low' ? 'tag-ok' : 'tag-warn'}">${dish.gi === 'low' ? '低GI · 控糖友好' : '中GI · 适量'}</span>`,
+        ...dish.tags.map(t => `<span class="tag tag-nutri">${escHtml(t)}</span>`)
+      ].join('');
+      document.getElementById('detail-tip').textContent = dish.tip || '清淡少盐，充分煮熟。';
+      document.getElementById('detail-ingredients').innerHTML = dish.ingredients.map(i =>
+        `<span class="tag">${escHtml(i.name)} · ${escHtml(i.qty)}</span>`
+      ).join('');
+      document.getElementById('detail-add-day').innerHTML = DAYS.map(d =>
+        `<option value="${d.id}" ${d.id === state.selectedDay ? 'selected' : ''}>${d.label}</option>`
+      ).join('');
+      const sugMeal = (dish.meals && dish.meals[0]) || 'lunch';
+      document.getElementById('detail-add-meal').innerHTML = MEAL_SLOTS.map(s =>
+        `<option value="${s.id}" ${s.id === sugMeal ? 'selected' : ''}>${s.label}</option>`
+      ).join('');
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function addDetailDishToPlan() {
+      if (!activeDetailDishId) return;
+      const dayId = document.getElementById('detail-add-day').value;
+      const mealId = document.getElementById('detail-add-meal').value;
+      if (!state.weekPlan[dayId][mealId]) state.weekPlan[dayId][mealId] = [];
+      if (!state.weekPlan[dayId][mealId].includes(activeDetailDishId)) state.weekPlan[dayId][mealId].push(activeDetailDishId);
+      saveState();
+      closeDetailModal();
+      const dLabel = DAYS.find(d => d.id === dayId)?.label;
+      const mLabel = MEAL_SLOTS.find(m => m.id === mealId)?.label;
+      showToast(`已加入 ${dLabel} · ${mLabel}`);
+      if (state.activeTab === 'planner') renderPlanner();
+    }
+
+    // === COPY DAY MODAL ===
+    let copyTargets = [];
+    function openCopyDayModal() {
+      const curLabel = DAYS.find(d => d.id === state.selectedDay)?.label;
+      document.getElementById('copy-desc').textContent = `把「${curLabel}」已选好的全部 5 餐复制到：`;
+      copyTargets = [];
+      document.getElementById('copy-targets').innerHTML = DAYS.filter(d => d.id !== state.selectedDay).map(d => `
+        <label class="dish-row" style="cursor:pointer;">
+          <span style="font-size:13px;">${d.label}</span>
+          <input type="checkbox" onchange="toggleCopyTarget('${d.id}', this.checked)" style="width:16px;height:16px;accent-color:var(--primary);" />
+        </label>
+      `).join('');
+      document.getElementById('copy-modal').classList.remove('hidden');
+    }
+
+    function toggleCopyTarget(id, checked) {
+      if (checked && !copyTargets.includes(id)) copyTargets.push(id);
+      if (!checked) copyTargets = copyTargets.filter(x => x !== id);
+    }
+
+    function closeCopyDayModal() { document.getElementById('copy-modal').classList.add('hidden'); }
+
+    function executeCopyDay() {
+      if (!copyTargets.length) return showToast('请至少选1天');
+      const src = JSON.parse(JSON.stringify(state.weekPlan[state.selectedDay]));
+      copyTargets.forEach(t => { state.weekPlan[t] = JSON.parse(JSON.stringify(src)); });
+      saveState();
+      closeCopyDayModal();
+      renderPlanner();
+      showToast(`已复制到 ${copyTargets.length} 天`);
+    }
+
+    // === CUSTOM DISH MODAL ===
+    function openCustomDishModal() {
+      document.getElementById('custom-name').value = '';
+      document.getElementById('custom-ings').value = '';
+      document.getElementById('custom-tip').value = '';
+      document.querySelectorAll('.custom-tag-cb').forEach(cb => cb.checked = false);
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeCustomDishModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+
+    function saveCustomDish() {
+      const name = document.getElementById('custom-name').value.trim();
+      const cat = document.getElementById('custom-cat').value;
+      const style = document.getElementById('custom-style').value;
+      const gi = document.getElementById('custom-gi').value;
+      const ingsRaw = document.getElementById('custom-ings').value.trim();
+      const tip = document.getElementById('custom-tip').value.trim() || '自家定制菜品，少油少盐、彻底煮熟。';
+      if (!name || !ingsRaw) return showToast('请填写菜名和主要食材');
+
+      const tags = Array.from(document.querySelectorAll('.custom-tag-cb:checked')).map(cb => cb.value);
+      if (gi === 'low' && !tags.includes('低GI')) tags.push('低GI');
+      const ingredients = ingsRaw.split(/[,，、\s]+/).filter(Boolean).map(item => ({
+        name: item, qty: '适量', group: guessIngredientGroup(item, cat)
+      }));
+      const mealsMap = {
+        '早餐': ['breakfast'], '加餐水果': ['snack1', 'snack2'],
+        '荤菜鱼虾': ['lunch', 'dinner'], '素菜豆类': ['lunch', 'dinner'],
+        '营养汤羹': ['lunch', 'dinner'], '主食杂粮': ['breakfast', 'lunch', 'dinner']
+      };
+      state.customDishes.unshift({
+        id: 'custom_' + Date.now(), name, cat, style,
+        meals: mealsMap[cat] || ['lunch', 'dinner'], tags, gi, tip, ingredients
+      });
+      saveState();
+      closeCustomDishModal();
+      renderLibrary();
+      showToast(`已添加「${name}」`);
+    }
+
+    function guessIngredientGroup(item, cat) {
+      if (/(肉|牛|猪|鸡|鸭|鱼|虾|蛋|奶|酸奶|肝|排骨|蛤)/.test(item)) return '肉蛋奶';
+      if (/(豆腐|豆浆|香干|木耳|紫菜|海带|红枣|银耳|腐|百叶)/.test(item)) return '豆制品干货';
+      if (/(米|面|馒头|包|燕麦|芝麻|油|酱|粉|馄饨|饺)/.test(item)) return '粮油主食';
+      if (/(果|莓|桃|枣|核桃|杏仁|巴旦木|花生|柚|蕉|瓜|梨)/.test(item) && !/(冬瓜|丝瓜|苦瓜|黄瓜|南瓜)/.test(item)) return '水果坚果';
+      if (cat === '加餐水果') return '水果坚果';
+      return '蔬菜菌菇';
+    }
+
+    // === TAB 3: GROCERY ===
+    function selectGroceryDays(mode) {
+      if (mode === 'all') state.groceryDays = DAYS.map(d => d.id);
+      else {
+        const i = DAYS.findIndex(d => d.id === state.selectedDay);
+        state.groceryDays = [DAYS[i].id, DAYS[(i + 1) % DAYS.length].id];
+      }
+      saveState();
+      renderGrocery();
+    }
+
+    function toggleGroceryDay(dayId) {
+      const idx = state.groceryDays.indexOf(dayId);
+      if (idx > -1) {
+        if (state.groceryDays.length === 1) return showToast('至少保留1天');
+        state.groceryDays.splice(idx, 1);
+      } else {
+        state.groceryDays.push(dayId);
+      }
+      saveState();
+      renderGrocery();
+    }
+
+    function buildAggregatedGrocery() {
+      const groups = { '肉蛋奶': {}, '蔬菜菌菇': {}, '豆制品干货': {}, '水果坚果': {}, '粮油主食': {} };
+      state.groceryDays.forEach(dayId => {
+        const dayLabel = DAYS.find(d => d.id === dayId)?.label || dayId;
+        const dp = state.weekPlan[dayId] || {};
+        Object.values(dp).flat().forEach(dishId => {
+          const dish = getDishById(dishId);
+          if (!dish) return;
+          dish.ingredients.forEach(ing => {
+            const grp = groups[ing.group] ? ing.group : '蔬菜菌菇';
+            if (!groups[grp][ing.name]) groups[grp][ing.name] = { name: ing.name, qtys: [], usages: [] };
+            groups[grp][ing.name].qtys.push(ing.qty);
+            groups[grp][ing.name].usages.push(`${dayLabel}(${dish.name.slice(0, 6)})`);
+          });
+        });
+      });
+      return groups;
+    }
+
+    function renderGrocery() {
+      document.getElementById('grocery-day-pills').innerHTML = DAYS.map(d =>
+        `<button class="filter-pill ${state.groceryDays.includes(d.id) ? 'active' : ''}" onclick="toggleGroceryDay('${d.id}')">${d.label}</button>`
+      ).join('');
+
+      const groups = buildAggregatedGrocery();
+      const groupIcons = {
+        '肉蛋奶': '🥩 肉禽鱼虾蛋奶',
+        '蔬菜菌菇': '🥬 新鲜蔬菜菌菇',
+        '豆制品干货': '🫘 豆制品与干货',
+        '水果坚果': '🍎 水果与原味坚果',
+        '粮油主食': '🍚 杂粮主食与调料'
+      };
+
+      let total = 0;
+      const html = Object.entries(groups).map(([k, obj]) => {
+        const items = Object.values(obj);
+        total += items.length;
+        if (!items.length) return '';
+        const rows = items.map(item => {
+          const checked = !!state.checkedIngredients[item.name];
+          const uniqQty = [...new Set(item.qtys)][0];
+          const qtyText = item.qtys.length > 1 ? `${uniqQty} × ${item.qtys.length}次` : uniqQty;
+          const usage = [...new Set(item.usages)].slice(0, 2).join('、') + (item.usages.length > 2 ? '...' : '');
+          const encodedName = encodeURIComponent(item.name);
+          return `
+            <label class="grocery-row ${checked ? 'checked' : ''}">
+              <div class="grocery-left">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckIngredient(decodeURIComponent('${encodedName}'))" />
+                <div style="min-width:0;">
+                  <div class="g-name" style="font-size:13px;font-weight:600;">${escHtml(item.name)}</div>
+                  <div class="truncate-line">用于：${escHtml(usage)}</div>
+                </div>
+              </div>
+              <span class="tag tag-nutri" style="flex-shrink:0;">${escHtml(qtyText)}</span>
+            </label>
+          `;
+        }).join('');
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">${groupIcons[k]}</h3>
+              <span class="muted">${items.length}项</span>
+            </div>
+            <div class="slot-list" style="margin-top:0;">${rows}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('grocery-content').innerHTML = total
+        ? html
+        : `<div class="card empty-slot">所选天数暂无菜品，请先在「本周选菜」里选菜</div>`;
+    }
+
+    function toggleCheckIngredient(name) {
+      state.checkedIngredients[name] = !state.checkedIngredients[name];
+      saveState();
+      renderGrocery();
+    }
+
+    function clearCheckedGrocery() {
+      state.checkedIngredients = {};
+      saveState();
+      renderGrocery();
+      showToast('已重置所有买菜勾选');
+    }
+
+    function copyGroceryText() {
+      const groups = buildAggregatedGrocery();
+      const dayNames = state.groceryDays.map(id => DAYS.find(d => d.id === id)?.label).join('、');
+      const lines = [`【孕25周买菜清单】(${dayNames})`];
+      const labels = { '肉蛋奶': '🥩 肉禽水产蛋奶', '蔬菜菌菇': '🥬 蔬菜菌菇', '豆制品干货': '🫘 豆制品干货', '水果坚果': '🍎 水果坚果', '粮油主食': '🍚 杂粮主食调料' };
+      Object.entries(groups).forEach(([k, obj]) => {
+        const items = Object.values(obj).filter(i => !state.checkedIngredients[i.name]);
+        if (!items.length) return;
+        lines.push(`\n${labels[k]}：`);
+        items.forEach(i => {
+          const qty = i.qtys.length > 1 ? `${i.qtys[0]}×${i.qtys.length}` : i.qtys[0];
+          lines.push(`- ${i.name} (${qty})`);
+        });
+      });
+      copyText(lines.join('\n'), '已复制待买清单，快去微信粘贴吧！');
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('复制失败，请长按截图');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // === INIT ===
+    loadState();
+    renderHeaderControls();
+    switchTab(state.activeTab || 'planner');
+  </script>
+</body>
+</html>
